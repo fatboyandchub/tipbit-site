@@ -78,7 +78,7 @@
       <li><strong>Expenses:</strong> the amount, category, job and note, and a photo of the receipt if you add one. A photo
       is kept as a smaller copy with nothing else from the original: no place and no camera details.</li>
       <li><strong>Miles:</strong> miles you type, or, with Tipbit Pro, the miles of a trip you track, with its route on a
-      map unless you turn routes off.</li>
+      map and the addresses where it started and ended, unless you turn routes off.</li>
       <li><strong>Settings:</strong> your weekly goal, the day your week starts, the look and color, your mileage rate, the
       name you put on statements, and your own expense categories.</li>
       <li><strong>On your iPhone and its Apple Watch:</strong> the clock while you're on it. The two keep it between them,
@@ -110,7 +110,8 @@
     began, the part before you tapped Start estimated from those places. The places stay on your iPhone, for a day at
     most, and aren't backed up; turning it off stops all of it at once and lets them go. You can then set Location back
     to While Using in the Settings app.</p>
-    <p>Your location is never sent anywhere but your own iCloud, with a trip's route.</p>
+    <p>Your location is never sent anywhere but your own iCloud, with a trip's route, and, once a trip ends, its first and
+    last points to Apple, which tells Tipbit their addresses (see Maps, below). With Keep trip routes off, neither goes.</p>
     <p>You can change your mind at any time: in the Settings app → Tipbit, turn off Location, Motion &amp; Fitness, the
     camera or notifications. Only the feature that needs it stops; everything else keeps working.</p>
 
@@ -125,7 +126,9 @@
       <li><strong>Purchases:</strong> Tipbit Pro is bought through Apple's App Store. Apple handles the payment, and Tipbit
       only learns from Apple whether Pro is on. The developer never sees your payment details.</li>
       <li><strong>Maps:</strong> a trip's map is Apple Maps. To show it, Apple sends Tipbit the map of the area the route
-      is in; the route itself is drawn on your device. Apple's
+      is in; the route itself is drawn on your device. Once a trip ends, Tipbit asks Apple Maps for the addresses of its
+      first and last points ("4000 Hulen St, Fort Worth"), so the trip says where it started and ended; only those two
+      points are sent, to Apple, never to the developer, and none with Keep trip routes off. Apple's
       <a href="https://www.apple.com/legal/privacy/">privacy policy</a> covers Apple Maps.</li>
       <li><strong>The IRS mileage rates:</strong> the rates are built into Tipbit. To keep them current, Tipbit may read a
       public list of the IRS's rates from Tipbit's own iCloud container, at most once a day. It's a download: nothing about
