@@ -4,7 +4,7 @@ App Store pictures' own composer (~/Documents/Tipbit/tools/store-compose.py, imp
 ground so the page's own colors show through. Out: img/a/<name>-<width>.{avif,webp,png}.
 
     python3 tools/art.py            every scene
-    python3 tools/art.py hero trip  some of them
+    python3 tools/art.py hero expenses  some of them
 """
 import importlib.util
 import os
@@ -25,7 +25,7 @@ _spec.loader.exec_module(sc)
 
 # Pieces of Home used more than once: the hourly rate's tile and the Dinner macro's chip.
 PER_HOUR = dict(shot="home", box=(16, 552, 129, 74), snap=True, radius=20)
-DINNER = dict(shot="home", box=(302.7, 430, 115.3, 52), snap=True, radius=16)
+DINNER = dict(shot="home", box=(160.3, 430, 115.3, 52), snap=True, radius=16)
 
 
 def phone(canvas, shot, x, y, w, ry=0, rx=3, rz=0, pieces=(), raw=RAW, screen=None):
@@ -91,19 +91,17 @@ SCENES = {
                                                        scale=1.14),
                                                   dict(shot="calendar", box=(16, 640, 408, 177), snap=True, radius=24,
                                                        at=(196, 462), scale=1.0)]), (560, 840, 1120)),
-    "insights": (lambda: tile("insights", 9, -3, [dict(shot="insights-more", box=(16, 567, 408, 225), snap=True,
+    "insights": (lambda: tile("insights", 9, -3, [dict(shot="insights-more", box=(16, 472, 408, 246), snap=True,
                                                        radius=24, at=(226, 400), scale=1.0)]), (560, 840, 1120)),
     "schedule": (lambda: tile("schedule", -9, 3, [dict(shot="plan", box=(16, 202, 408, 154), radius=24, at=(222, 392),
                                                        scale=1.0)]), (560, 840, 1120)),
-    "trip": (lambda: tile("triplog", 9, -3, [dict(shot="home-trip", box=(16, 399.7, 408, 56), radius=22, at=(214, 38),
-                                                  scale=1.1),
-                                             dict(shot="trip", box=(16, 684, 408, 146), radius=22, at=(246, 506),
-                                                  scale=1.04)]), (560, 840, 1120)),
-    "year": (lambda: tile("year", -5, 1, [dict(shot="year-summary-page1", box=(0, 0, 612, 792), radius=0, at=(222, 572),
+    "expenses": (lambda: tile("expenses", 9, -3, [dict(shot="expense-receipt", box=(10, 295, 420, 515), radius=22,
+                                                       at=(330, 410), scale=0.60)]), (560, 840, 1120)),
+    "year": (lambda: tile("year", -5, 1, [dict(shot="report-page1", box=(0, 0, 612, 792), radius=0, at=(222, 572),
                                                scale=0.62, spin=0, paper=True)]), (560, 840, 1120)),
     "home": (lambda: tile("home", 9, -3, [dict(shot="home-chart", box=(16, 452, 408, 255), snap=True, radius=24,
                                                at=(222, 420), scale=1.0)]), (560, 840, 1120)),
-    "private": (lambda: tile("home-dark", -9, 3, [dict(shot="settings-dark", box=(16, 525, 408, 130), radius=24,
+    "private": (lambda: tile("home-dark", -9, 3, [dict(shot="settings-dark", box=(16, 498, 408, 144), radius=24,
                                                        at=(206, 410), scale=1.0)]), (560, 840, 1120)),
 }
 

@@ -67,7 +67,7 @@ def save_all(im, stem, widths, alpha=False, avif_q=58, webp_q=80, jpg_q=82):
 
 def screens():
     os.makedirs(os.path.join(IMG, "s"), exist_ok=True)
-    for name in ("home", "entry", "calendar", "insights", "schedule", "trip", "year", "home-dark"):
+    for name in ("home", "entry", "calendar", "insights", "schedule", "expenses", "year", "home-dark"):
         print(name)
         im = load(os.path.join(RAW, f"{name}.png"))
         assert im.size == (1320, 2868), im.size
@@ -80,14 +80,14 @@ def screens():
 PIECES = {
     # name: (shot, box in points (x, y, w, h), corner radius in points, snap to the card's own edges, display widths)
     "perhour": ("home", (16, 552, 129, 74), 20, True, (260, 390)),
-    "dinner": ("home", (302.7, 430, 115.3, 52), 16, True, (230, 346)),
+    "dinner": ("home", (160.3, 430, 115.3, 52), 16, True, (230, 346)),
     "chart": ("home-chart", (16, 452, 408, 255), 24, True, (640, 960)),
     "day": ("calendar", (16, 640, 408, 177), 24, True, (640, 960)),
-    "bestdays": ("insights-more", (16, 567, 408, 225), 24, True, (640, 960)),
+    "bestdays": ("insights-more", (16, 472, 408, 246), 24, True, (640, 960)),
     "days": ("plan", (16, 202, 408, 154), 24, False, (640, 960)),
-    "tripbanner": ("home-trip", (16, 399.7, 408, 56), 22, False, (640, 960)),
-    "map": ("trip", (16, 684, 408, 146), 22, False, (640, 960)),
-    "icloud": ("settings-dark", (16, 525, 408, 130), 24, False, (640, 960)),
+    "fillup": ("expenses", (16, 247, 408, 70), 22, False, (640, 960)),
+    "receipt": ("expense-receipt", (10, 295, 420, 515), 22, False, (640, 960)),
+    "icloud": ("settings-dark", (16, 498, 408, 144), 24, False, (640, 960)),
 }
 
 
@@ -127,9 +127,9 @@ def pieces():
         cut = im.crop(box).convert("RGBA")
         cut.putalpha(rounded_mask(cut.size, radius * POINT))
         save_all(cut, os.path.join(IMG, "p", name), widths, alpha=True, avif_q=60)
-    # The year summary's first page, as the app makes it: a sheet of paper (its margins transparent in the raw).
+    # The Income & Expense Report's first page, as the app makes it: a sheet of paper (its margins transparent in the raw).
     print("paper")
-    im = load(os.path.join(RAW, "year-summary-page1.png"))
+    im = load(os.path.join(RAW, "report-page1.png"))
     bbox = im.getchannel("A").getbbox() if im.mode == "RGBA" else None
     if bbox:
         im = im.crop(bbox)
@@ -148,7 +148,7 @@ TILES = {
     "calendar": (46, "calendar"),
     "insights": (46, "insights"),
     "schedule": (46, "schedule"),
-    "trip": (62, "trip"),
+    "expenses": (46, "expenses"),
     "year": (46, "year"),
 }
 TILE_RADIUS = 40  # points, a sheet's own top corners
