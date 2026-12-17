@@ -262,7 +262,6 @@ ul, ol { padding-left: 1.3em; }
 .pill:hover { filter: brightness(1.06); }
 .pill.quiet { background: var(--accent-soft); color: var(--link); }
 @media (prefers-color-scheme: dark) { .pill { color: #04281c; } .pill.quiet { color: var(--link); } }
-}
 
 /* ----- The help and privacy pages: a band of aurora on top, then the words, with their own table of contents. */
 .band .wrap { padding-bottom: 36px; }
